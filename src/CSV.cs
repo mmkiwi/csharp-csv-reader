@@ -11,6 +11,9 @@ using System.Text;
 #if HAS_ASYNC
 using System.Threading.Tasks;
 #endif
+#if NET8_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
+#endif
 
 // These suggestions from Resharper apply because we don't want it to recommend fixing things needed for Net20:
 // ReSharper disable LoopCanBeConvertedToQuery
@@ -167,6 +170,9 @@ namespace CSVFile
         /// <param name="settings">The CSV settings to use when parsing the source (Default: CSV)</param>
         /// <param name="source">The source CSV to deserialize</param>
         /// <returns></returns>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public static IEnumerable<T> Deserialize<T>(string source, CSVSettings settings = null) where T : class, new()
         {
             return CSVReader.FromString(source, settings).Deserialize<T>();
@@ -180,6 +186,9 @@ namespace CSVFile
         /// <param name="settings">The CSV settings to use when parsing the source (Default: CSV)</param>
         /// <param name="source">The source CSV to deserialize</param>
         /// <returns></returns>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public static IAsyncEnumerable<T> DeserializeAsync<T>(string source, CSVSettings settings = null) where T : class, new()
         {
             return CSVReader.FromString(source, settings).DeserializeAsync<T>();
@@ -214,6 +223,9 @@ namespace CSVFile
         /// <param name="list">The array of objects to serialize</param>
         /// <param name="settings">The CSV settings to use when exporting this array (Default: CSV)</param>
         /// <returns>The completed CSV string representing one line per element in list</returns>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public static string Serialize<T>(IEnumerable<T> list, CSVSettings settings = null) where T : class, new()
         {
             if (settings == null)
@@ -251,6 +263,9 @@ namespace CSVFile
         /// <param name="stream">The stream to which we will send this CSV text</param>
         /// <param name="settings">The CSV settings to use when exporting this array (Default: CSV)</param>
         /// <returns>The completed CSV string representing one line per element in list</returns>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public static void Serialize<T>(IEnumerable<T> list, Stream stream, CSVSettings settings = null) where T : class, new()
         {
             using (var cw = new CSVWriter(stream, settings))
@@ -268,6 +283,9 @@ namespace CSVFile
         /// <param name="stream">The stream to which we will send this CSV text</param>
         /// <param name="settings">The CSV settings to use when exporting this array (Default: CSV)</param>
         /// <returns>The completed CSV string representing one line per element in list</returns>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public static Task SerializeAsync<T>(IEnumerable<T> list, Stream stream, CSVSettings settings = null) where T : class, new()
         {
             using (var cw = new CSVWriter(stream, settings))
@@ -286,6 +304,9 @@ namespace CSVFile
         /// <param name="stream">The stream to which we will send this CSV text</param>
         /// <param name="settings">The CSV settings to use when exporting this array (Default: CSV)</param>
         /// <returns>The completed CSV string representing one line per element in list</returns>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public static Task SerializeAsync<T>(IAsyncEnumerable<T> list, Stream stream, CSVSettings settings = null) where T : class, new()
         {
             using (var cw = new CSVWriter(stream, settings))
@@ -300,6 +321,9 @@ namespace CSVFile
         /// </summary>
         /// <param name="sb">The StringBuilder to append data</param>
         /// <param name="settings">The CSV settings to use when exporting this array (Default: CSV)</param>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
 #if NET2_0
         public static void AppendCSVHeader<T>(StringBuilder sb, CSVSettings settings = null) where T: class, new()
 #else
@@ -317,6 +341,9 @@ namespace CSVFile
         /// <param name="obj">The single object to append in CSV-line format</param>
         /// <param name="settings">The CSV settings to use when exporting this array (Default: CSV)</param>
         /// <typeparam name="T">The 1st type parameter.</typeparam>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
 #if NET2_0
         public static void AppendCSVLine<T>(StringBuilder sb, T obj, CSVSettings settings = null) where T : class, new()
 #else

@@ -14,6 +14,9 @@ using System.Text;
 #if HAS_ASYNC
 using System.Threading;
 #endif
+#if NET8_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
+#endif
 
 // These suggestions from Resharper apply because we don't want it to recommend fixing things needed for Net20:
 // ReSharper disable LoopCanBeConvertedToQuery
@@ -83,6 +86,9 @@ namespace CSVFile
     /// <summary>
     /// A helper object to deserialize a class based on CSV strings
     /// </summary>
+#if NET8_0_OR_GREATER
+    [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
     public class DeserializationHelper<T> where T : class, new()
     {
         private readonly int _numColumns;
@@ -446,6 +452,9 @@ namespace CSVFile
         /// <typeparam name="T">The type of data to deserialize</typeparam>
         /// <returns>A streaming collection of records from the CSV source</returns>
         /// <exception cref="Exception">If the CSV source cannot be parsed into the type, throws exceptions</exception>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public async IAsyncEnumerable<T> DeserializeAsync<T>() where T : class, new()
         {
             var helper = new DeserializationHelper<T>(_settings, Headers);
@@ -546,6 +555,9 @@ namespace CSVFile
         /// <typeparam name="T">The type to deserialize</typeparam>
         /// <returns>A streaming collection of objects as they are read from the source</returns>
         /// <exception cref="Exception">If the CSV formatting does not match the object, throw errors</exception>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public IEnumerable<T> Deserialize<T>() where T : class, new()
         {
             var helper = new DeserializationHelper<T>(_settings, Headers);

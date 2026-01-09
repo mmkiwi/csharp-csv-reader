@@ -11,6 +11,9 @@ using System.Reflection;
 #if HAS_ASYNC
 using System.Threading.Tasks;
 #endif
+#if NET8_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
+#endif
 
 // ReSharper disable LoopCanBeConvertedToQuery
 // ReSharper disable ConvertIfStatementToNullCoalescingExpression
@@ -35,6 +38,9 @@ namespace CSVFile
         /// <param name="settings"></param>
         /// <param name="riskyChars"></param>
         /// <param name="forceQualifierTypes"></param>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public SerializationHelper(CSVSettings settings, char[] riskyChars, Dictionary<Type, int> forceQualifierTypes)
         {
             _settings = settings;
@@ -226,6 +232,9 @@ namespace CSVFile
         /// Serialize a list of objects to CSV using this writer
         /// </summary>
         /// <param name="list">An IEnumerable that produces the list of objects to serialize.</param>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public void Serialize<T>(IEnumerable<T> list) where T : class, new()
         {
             var serializer = new SerializationHelper<T>(_settings, _riskyChars, _forceQualifierTypes);
@@ -247,6 +256,9 @@ namespace CSVFile
         /// Serialize a list of objects to CSV using this writer
         /// </summary>
         /// <param name="list">An IEnumerable that produces the list of objects to serialize.</param>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public async Task SerializeAsync<T>(IEnumerable<T> list) where T : class, new()
         {
             var serializer = new SerializationHelper<T>(_settings, _riskyChars, _forceQualifierTypes);
@@ -269,6 +281,9 @@ namespace CSVFile
         /// Serialize a list of objects to CSV using this writer
         /// </summary>
         /// <param name="list">An IEnumerable that produces the list of objects to serialize.</param>
+#if NET8_0_OR_GREATER
+        [RequiresUnreferencedCode("Serialization uses reflection")]
+#endif
         public async Task SerializeAsync<T>(IAsyncEnumerable<T> list) where T : class, new()
         {
             var serializer = new SerializationHelper<T>(_settings, _riskyChars, _forceQualifierTypes);
